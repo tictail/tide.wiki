@@ -43,14 +43,14 @@ Called after the class has been instantiated. Register your global state and act
 #### `<State> getState()`
 Return the current global state.
 
-#### `setState(<State> state)`
-Set the global state. This also triggers a change event.
+#### `setState(<State> state, [<Object> options])`
+Set the global state. A change event will trigger after the state has been updated. These change events are deferred to the end of the calling function, so you can safely call `setState` multiple times without performance impact. You can force the event to trigger immediately however with the `{immediate: true}` option. This is necessary when updating state inside an input element in response to a change event, to retain the position of the cursor. 
 
-#### `updateState(<Function> updater)`
-Update the global state with the given updater function. The updater will be called with the current global state as the first argument. A change event will trigger after the state has been updated.
+#### `updateState(<Function> updater, [<Object> options])`
+Update the global state with the given updater function. The updater will be called with the current global state as the first argument. Uses `setState` with the same available options and event triggering functionality. 
 
-#### `mutate(keyPath, <Anytype> value |<Function> updater)`
-Update the global state under the provided key path with the given value. One can also chose to pass a updater function which gets called with the existing value. The return value of the updater function will be the new value set for the passed key path. A change event will trigger after the state has been updated. These change events are deferred to the end of the calling function, so you can safely call `mutate` multiple times without performance impact.
+#### `mutate(keyPath, <Anytype> value |<Function> updater, [<Object> options])`
+Update the global state under the provided key path with the given value. One can also chose to pass a updater function which gets called with the existing value. The return value of the updater function will be the new value set for the passed key path. Uses `setState` with the same available options and event triggering functionality. 
 
 #### `<Actions> getActions(<String> name)`
 Get a registered `Actions` instance by its name. Returns all actions if name is left out.
