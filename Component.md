@@ -18,7 +18,15 @@ class App extends React.Component {
 
 The `todos` property given to the Tide Component above is an array specifying a path in the global state, which will be used with the [Immutable `getIn` method](https://github.com/facebook/immutable-js/#nested-structures) to retrieve the data. The child `TodoList` component will receive the data in `this.props.todos`.
 
-Instead defining key paths with `['nested', 'path']`, you can also use dot notation: `'nested.path'`.
+Instead defining key paths with `['nested', 'path']`, you can also use dot notation: `'nested.path'`. Alternatively, you can pass a function that creates the key path:
+```js
+<TideComponent todoItem={(state, options) => ['todos', state.get('activeTodoItem')]}>
+  <TodoItem/>
+</TideComponent>
+```
+The function is called with two arguments:
+* `state`: The global Tide state.
+* `options`: An options object defined by setting a `tideOptions` prop on `TideComponent`. This will be available to all children in the subtree of the component.  
 
 ## Wrapped Classes
 As an alternative to using `Component` to send down props to a rendered child component, you can also define the child component class to automatically be wrapped within a `Component` with the given key paths. This is done using the [`Tide.wrap` method](https://github.com/tictail/appkit/wiki/TideBase#reactclass-wrapreactclass-componentclass-object-tideprops):
