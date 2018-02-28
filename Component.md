@@ -8,7 +8,7 @@ class App extends React.Component {
       return (
         <div className='app'>
           <TideComponent todos={['todos']}>
-            <TodoList/>
+            {props => <TodoList {...props} />}
           </TideComponent>
         </div>
       )
@@ -21,7 +21,7 @@ The `todos` property given to the Tide Component above is an array specifying a 
 Instead defining key paths with `['nested', 'path']`, you can also use dot notation: `'nested.path'`. Alternatively, you can pass a function that creates the key path:
 ```js
 <TideComponent todoItem={(state, options) => ['todos', state.get('activeTodoItem')]}>
-  <TodoItem/>
+  {props => <TodoItem {...props} />}
 </TideComponent>
 ```
 The function is called with two arguments:
@@ -60,7 +60,7 @@ render() {
   return (
     <div className='parent-component'>
       <TideComponent data='path.to.data'>
-        <ChildComponent otherProp={true}/>
+        {props => <ChildComponent {...props} otherProp={true}/>}
       </TideComponent>
     </div>
   )
@@ -86,7 +86,7 @@ class TodoList extends React.Component {
         key={item.get('id')}
         todo={tide.keyPaths.todos.contact([index])}
       >
-        <TodoItem/>
+        {props => <TodoItem {...props} />}
       </Tide>
     ))
   }
@@ -100,7 +100,7 @@ This gives each todo item in the list its own cursor, and when that particular t
 A boolean indicating whether the component is impure or not. A pure component (where `impure` is not set) will only re-render whenever any of the global state that it listens to changes, regardless of any external changes to the children or re-renders further up the tree. To change the component to always re-render, set `impure` to true:
 ```JavaScript
 <Tide impure foo={['bar']}>
-  <Child/>
+  {props => <Child {...props} />}
 </Tide>
 ```
 However, before doing this you should first consider if all of the data that the component renders from could live in the global state instead.
